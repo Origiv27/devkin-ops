@@ -6,7 +6,9 @@ import {
   GitFork,
   ExternalLink,
   Trash2,
-  CheckCircle2
+  CheckCircle2,
+  FolderGit2,
+  Clock
 } from 'lucide-react';
 
 export interface RemoteRepository {
@@ -83,73 +85,83 @@ export default function RepoCard({
 
   return (
     <div className={`repo-card ${isCurrentProjectRemote ? 'is-current-active' : ''}`}>
+      {/* Top Header: Icon + Name on left, Badges on right */}
       <div className="repo-card-top">
-        <div className="repo-card-title-group">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span
-              className="repo-card-name"
-              title={repo.fullName}
-              onClick={() => onOpenExternal(repo.htmlUrl)}
-              style={{ cursor: 'pointer' }}
-            >
-              {repo.name}
+        <div className="repo-card-header-left">
+          <FolderGit2 size={16} className="repo-card-icon" />
+          <span
+            className="repo-card-name"
+            title={repo.fullName}
+            onClick={() => onOpenExternal(repo.htmlUrl)}
+          >
+            {repo.name}
+          </span>
+        </div>
+
+        <div className="repo-card-badges">
+          {repo.isPrivate ? (
+            <span className="repo-badge-private">
+              <Lock size={10} /> Private
             </span>
-          </div>
-          <div style={{ display: 'flex', gap: '6px', alignItems: 'center', marginTop: '2px' }}>
-            {repo.isPrivate ? (
-              <span className="repo-badge-private">
-                <Lock size={10} /> Private
-              </span>
-            ) : (
-              <span className="repo-badge-public">
-                <Globe size={10} /> Public
-              </span>
-            )}
-            {repo.isFork && (
-              <span className="repo-badge-public" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#c084fc', borderColor: 'rgba(168, 85, 247, 0.25)' }}>
-                <GitFork size={10} /> Fork
-              </span>
-            )}
-            {isCurrentProjectRemote && (
-              <span className="repo-badge-current" title="This remote is linked to your currently open local folder">
-                <CheckCircle2 size={10} /> Linked Local
-              </span>
-            )}
-          </div>
+          ) : (
+            <span className="repo-badge-public">
+              <Globe size={10} /> Public
+            </span>
+          )}
+          {repo.isFork && (
+            <span className="repo-badge-fork">
+              <GitFork size={10} /> Fork
+            </span>
+          )}
+          {isCurrentProjectRemote && (
+            <span className="repo-badge-current" title="This remote is linked to your currently open local folder">
+              <CheckCircle2 size={10} /> Linked Local
+            </span>
+          )}
         </div>
       </div>
 
+      {/* Description */}
       <p className="repo-card-desc">
-        {repo.description || 'No description provided.'}
+        {repo.description ? (
+          repo.description
+        ) : (
+          <span className="repo-card-desc-empty">No description provided.</span>
+        )}
       </p>
 
+      {/* Language, Stats & Activity */}
       <div className="repo-card-meta">
-        {repo.language && (
-          <div className="repo-language">
-            <span className="repo-lang-dot" style={{ background: langColor || '#8b949e' }} />
-            <span>{repo.language}</span>
-          </div>
-        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          {repo.language && (
+            <div className="repo-language">
+              <span className="repo-lang-dot" style={{ background: langColor || '#8b949e' }} />
+              <span>{repo.language}</span>
+            </div>
+          )}
 
-        {repo.starsCount > 0 && (
-          <div className="repo-card-stat" title={`${repo.starsCount} stars`}>
-            <Star size={12} color="#fbbf24" fill="#fbbf24" />
-            <span>{repo.starsCount}</span>
-          </div>
-        )}
+          {repo.starsCount > 0 && (
+            <div className="repo-card-stat" title={`${repo.starsCount} stars`}>
+              <Star size={11} color="#fbbf24" fill="#fbbf24" />
+              <span>{repo.starsCount}</span>
+            </div>
+          )}
 
-        {repo.forksCount > 0 && (
-          <div className="repo-card-stat" title={`${repo.forksCount} forks`}>
-            <GitFork size={12} />
-            <span>{repo.forksCount}</span>
-          </div>
-        )}
+          {repo.forksCount > 0 && (
+            <div className="repo-card-stat" title={`${repo.forksCount} forks`}>
+              <GitFork size={11} />
+              <span>{repo.forksCount}</span>
+            </div>
+          )}
+        </div>
 
-        <span style={{ marginLeft: 'auto' }}>
-          Updated {formatRelativeTime(repo.updatedAt)}
-        </span>
+        <div className="repo-card-updated" title={`Updated on ${new Date(repo.updatedAt).toLocaleString()}`}>
+          <Clock size={11} />
+          <span>Updated {formatRelativeTime(repo.updatedAt)}</span>
+        </div>
       </div>
 
+      {/* Actions */}
       <div className="repo-card-actions">
         <button
           type="button"
@@ -164,7 +176,7 @@ export default function RepoCard({
         <button
           type="button"
           className="btn-repo-action btn-repo-delete"
-          title="Delete this repository on GitHub"
+          title="Delete this repository permanently on GitHub"
           onClick={() => onDelete(repo)}
         >
           <Trash2 size={13} />

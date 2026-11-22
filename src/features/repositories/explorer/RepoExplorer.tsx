@@ -9,7 +9,9 @@ import {
   FolderGit2,
   AlertCircle,
   CheckCircle2,
-  X
+  X,
+  Mail,
+  ShieldCheck
 } from 'lucide-react';
 import { apiBridge } from '../../../services/apiBridge';
 import RepoCard, { type RemoteRepository } from './RepoCard';
@@ -164,37 +166,59 @@ export default function RepoExplorer({
 
   return (
     <div className="repo-explorer-container">
-      {/* Account Profile & Summary Bar */}
+      {/* Premium Apple Dark-Glass Account Profile Bar */}
       <div className="repo-explorer-header">
         <div className="repo-explorer-profile">
-          <img
-            src={account.avatarUrl || 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png'}
-            alt={account.name}
-            className="repo-explorer-avatar"
-          />
+          <div className="repo-avatar-wrap">
+            <img
+              src={account.avatarUrl || 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png'}
+              alt={account.name}
+              className="repo-explorer-avatar"
+            />
+            <span className="repo-avatar-badge" title="Active Account">
+              <ShieldCheck size={11} color="#ffffff" />
+            </span>
+          </div>
+
           <div className="repo-explorer-user-meta">
-            <div className="repo-explorer-name">
-              <span>{account.name || account.username}</span>
+            <div className="repo-explorer-name-row">
+              <span className="repo-explorer-name">{account.name || account.username}</span>
               <span className={`badge-tag ${isOAuth ? 'badge-oauth' : isPat ? 'badge-pat' : 'badge-ssh'}`}>
-                {isOAuth ? 'Direct OAuth' : isPat ? 'PAT Token' : 'SSH'}
+                {isOAuth ? 'Direct OAuth' : isPat ? 'PAT Token' : 'SSH Key'}
               </span>
             </div>
-            <div className="repo-explorer-username">@{account.username}</div>
+
+            <div className="repo-explorer-sub-row">
+              <span className="repo-explorer-username">@{account.username}</span>
+              {account.email && (
+                <>
+                  <span className="repo-explorer-dot">•</span>
+                  <span className="repo-explorer-email">
+                    <Mail size={11} style={{ display: 'inline', marginRight: '4px' }} />
+                    {account.email}
+                  </span>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
+        {/* Apple macOS style Metric Chips */}
         <div className="repo-explorer-stats-bar">
-          <div className="repo-stat-chip">
-            <span>Repositories:</span>
+          <div className="repo-stat-chip repo-stat-chip-total">
+            <FolderGit2 size={13} color="#3b82f6" />
+            <span>Total Repos:</span>
             <strong>{counts.all}</strong>
           </div>
-          <div className="repo-stat-chip">
-            <Globe size={11} color="#60a5fa" />
+
+          <div className="repo-stat-chip repo-stat-chip-public">
+            <Globe size={13} color="#60a5fa" />
             <span>Public:</span>
             <strong>{counts.public}</strong>
           </div>
-          <div className="repo-stat-chip">
-            <Lock size={11} color="#facc15" />
+
+          <div className="repo-stat-chip repo-stat-chip-private">
+            <Lock size={13} color="#fbbf24" />
             <span>Private:</span>
             <strong>{counts.private}</strong>
           </div>
@@ -204,10 +228,10 @@ export default function RepoExplorer({
             className="repo-refresh-btn"
             onClick={fetchRepos}
             disabled={loading}
-            title="Refresh repository list"
+            title="Sync latest repositories from GitHub"
           >
             <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
-            <span>{loading ? 'Refreshing...' : 'Refresh'}</span>
+            <span>{loading ? 'Syncing...' : 'Sync'}</span>
           </button>
         </div>
       </div>
@@ -273,6 +297,7 @@ export default function RepoExplorer({
             className={`repo-filter-tab ${activeTab === 'public' ? 'active' : ''}`}
             onClick={() => setActiveTab('public')}
           >
+            <Globe size={11} />
             <span>Public</span>
             <span className="repo-count-badge">{counts.public}</span>
           </button>
@@ -281,6 +306,7 @@ export default function RepoExplorer({
             className={`repo-filter-tab ${activeTab === 'private' ? 'active' : ''}`}
             onClick={() => setActiveTab('private')}
           >
+            <Lock size={11} />
             <span>Private</span>
             <span className="repo-count-badge">{counts.private}</span>
           </button>
