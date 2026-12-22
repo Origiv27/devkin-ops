@@ -1,6 +1,6 @@
 [package]
 name = "devkin-ops"
-version = "0.2.1"
+version = "0.3.0"
 description = "Open-source multi-account GitHub manager and developer productivity desktop application."
 authors = ["Origiv27"]
 edition = "2021"

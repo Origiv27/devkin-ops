@@ -1,6 +1,6 @@
 {
   "name": "devkin-ops",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Open-source multi-account GitHub manager and developer productivity desktop application.",
   "scripts": {
     "dev:vite": "vite",
@@ -8,7 +8,7 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "build:vscode": "npm run build && node vscode/build.js",
-    "package:vscode": "npm run build:vscode && cd vscode && npx vsce package --no-dependencies -o ../devkin-ops-0.2.1.vsix",
+    "package:vscode": "npm run build:vscode && cd vscode && npx vsce package --no-dependencies -o ../devkin-ops-0.3.0.vsix",
     "dist": "tauri build",
     "release": "npm run dist",
     "tauri": "tauri"

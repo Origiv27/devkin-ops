@@ -4,10 +4,11 @@ All notable changes to DevKin Ops will be documented here.
 
 This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-22
 
 ### Changed
 - **Desktop shell**: Replaced Electron with a Tauri 2 + Rust backend while keeping the React UI, VS Code extension, shared `gitman_accounts.json` storage, and the existing `window.electronAPI` contract.
+- **Installers**: Linux AppImage/deb, macOS dmg, and Windows NSIS packages are built from version tags and published on GitHub Releases.
 
 ## [0.2.1] - 2026-11-11
 

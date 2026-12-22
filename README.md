@@ -72,7 +72,7 @@ npm run package:vscode
 To install and test the extension locally in VS Code / Cursor:
 
 ```bash
-code --install-extension devkin-ops-0.2.1.vsix
+code --install-extension devkin-ops-0.3.0.vsix
 ```
 
 ## Versioning and releases
@@ -83,7 +83,7 @@ DevKin Ops follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATC
 - `MINOR`: backwards-compatible features
 - `PATCH`: backwards-compatible fixes and maintenance
 
-The first public preview will use `v0.1.0`. Releases are created from version tags such as `v0.2.0` and are built for Linux, macOS, and Windows by GitHub Actions. The stable `v1.0.0` release will follow once the core workflow is dependable for regular use.
+Releases are created from version tags such as `v0.3.0` and are built for Linux, macOS, and Windows by GitHub Actions. The stable `v1.0.0` release will follow once the core workflow is dependable for regular use.
 
 Account credentials are currently stored locally by the application. Do not use DevKin Ops on a shared or untrusted user account, and never commit exported account data or tokens. OS keychain-backed credential storage is planned before the stable release.
 

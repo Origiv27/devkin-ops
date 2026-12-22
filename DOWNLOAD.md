@@ -1,6 +1,6 @@
 # Download and install DevKin Ops
 
-DevKin Ops is a desktop app for Linux, macOS, and Windows. Official installers are published on the [GitHub Releases](https://github.com/Origiv27/devkin-ops/releases) page when a version tag such as `v0.2.1` is pushed.
+DevKin Ops is a desktop app for Linux, macOS, and Windows. Official installers are published on the [GitHub Releases](https://github.com/Origiv27/devkin-ops/releases) page when a version tag such as `v0.3.0` is pushed.
 
 Git must be installed on the machine. The desktop app uses the system `git` command for repository work.
 
@@ -24,18 +24,18 @@ If a release has no installer files yet, build them locally with the steps in [B
 ### Linux AppImage
 
 ```bash
-chmod +x "DevKin Ops_0.2.1_amd64.AppImage"
-./DevKin\ Ops_0.2.1_amd64.AppImage
+chmod +x "DevKin Ops_0.3.0_amd64.AppImage"
+./DevKin\ Ops_0.3.0_amd64.AppImage
 ```
 
-Replace `0.2.1` with the version you downloaded.
+Replace `0.3.0` with the version you downloaded.
 
 Linux also needs Git, plus the system WebKitGTK runtime used by the app window.
 
 ### Debian / Ubuntu `.deb`
 
 ```bash
-sudo apt install ./DevKin\ Ops_0.2.1_amd64.deb
+sudo apt install ./DevKin\ Ops_0.3.0_amd64.deb
 ```
 
 Then launch **DevKin Ops** from the application menu.
@@ -83,7 +83,7 @@ To build the extension package from this repository:
 ```bash
 npm install
 npm run package:vscode
-code --install-extension devkin-ops-0.2.1.vsix
+code --install-extension devkin-ops-0.3.0.vsix
 ```
 
 The desktop app and the extension share the same local account file.
