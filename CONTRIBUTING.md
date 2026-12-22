@@ -21,6 +21,7 @@ Before submitting a pull request, run:
 npm run typecheck
 npm run build
 npm run build:vscode
+cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
 ## Versioning
@@ -33,6 +34,6 @@ This project follows Semantic Versioning. Maintainers update the version in `pac
 - Include testing steps and screenshots for UI changes.
 - Update documentation when behavior or setup changes.
 - Do not commit tokens, private keys, build output, or local configuration.
-- Preserve the Electron security boundary and validate new IPC inputs.
+- Preserve the Tauri command boundary and validate new desktop command inputs.
 
 By contributing, you agree that your contributions may be distributed under the repository's MIT License.

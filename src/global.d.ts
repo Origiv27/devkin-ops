@@ -1,5 +1,6 @@
 interface Window {
   electronAPI?: any;
+  isVsCodeExtension?: boolean;
   showDirectoryPicker?: (options?: { mode?: string }) => Promise<{ name: string }>;
 }
 

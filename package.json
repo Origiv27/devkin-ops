@@ -2,25 +2,23 @@
   "name": "devkin-ops",
   "version": "0.2.1",
   "description": "Open-source multi-account GitHub manager and developer productivity desktop application.",
-  "main": "build/electron/main/index.js",
   "scripts": {
     "dev:vite": "vite",
-    "dev:electron": "npm run build:electron && electron . --no-sandbox",
-    "dev": "concurrently \"npm run dev:vite\" \"wait-on http://localhost:5173 && npm run dev:electron\"",
-    "build:electron": "tsc -p tsconfig.electron.json",
-    "build": "npm run build:electron && vite build",
+    "dev": "tauri dev",
+    "build": "vite build",
     "typecheck": "tsc --noEmit",
     "build:vscode": "npm run build && node vscode/build.js",
     "package:vscode": "npm run build:vscode && cd vscode && npx vsce package --no-dependencies -o ../devkin-ops-0.2.1.vsix",
-    "dist": "npm run build && electron-builder",
-    "release": "npm run dist"
+    "dist": "tauri build",
+    "release": "npm run dist",
+    "tauri": "tauri"
   },
   "keywords": [
     "github",
     "git",
     "multi-account",
     "gui",
-    "electron",
+    "tauri",
     "react"
   ],
   "author": "Origiv27",
@@ -35,57 +33,21 @@
   "homepage": "https://github.com/Origiv27/devkin-ops#readme",
   "dependencies": {
     "@octokit/rest": "^20.0.2",
+    "@tauri-apps/api": "^2.13.0",
     "lucide-react": "^0.344.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "simple-git": "^4.0.2"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
     "@types/node": "^22.20.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/vscode": "^1.144.0",
     "@vitejs/plugin-react": "^4.2.1",
     "@vscode/vsce": "^4.1.0",
-    "concurrently": "^8.2.2",
-    "electron": "^29.1.0",
-    "electron-builder": "^24.13.3",
     "typescript": "^7.0.2",
-    "vite": "^5.1.4",
-    "wait-on": "^7.2.0"
-  },
-  "build": {
-    "appId": "org.origiv27.devkinops",
-    "productName": "DevKin Ops",
-    "asar": true,
-    "directories": {
-      "output": "release",
-      "buildResources": "build-resources"
-    },
-    "files": [
-      "dist/**/*",
-      "build/electron/**/*",
-      "package.json"
-    ],
-    "linux": {
-      "target": [
-        "AppImage",
-        "deb"
-      ],
-      "category": "Development"
-    },
-    "mac": {
-      "target": [
-        "dmg",
-        "zip"
-      ],
-      "category": "public.app-category.developer-tools"
-    },
-    "win": {
-      "target": [
-        "nsis",
-        "zip"
-      ]
-    }
+    "vite": "^5.1.4"
   }
 }

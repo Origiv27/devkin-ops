@@ -6,6 +6,8 @@ dist/
 build/
 release/
 out/
+src-tauri/target/
+src-tauri/gen/
 *.vsix
 vscode/dist/
 vscode/webview-dist/

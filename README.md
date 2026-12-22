@@ -4,6 +4,10 @@ DevKin Ops is an open-source desktop application and VS Code extension for manag
 
 Built and maintained by [Origiv27](https://github.com/Origiv27).
 
+## Download
+
+Installers for Linux, macOS, and Windows are listed in [DOWNLOAD.md](DOWNLOAD.md).
+
 ## Status
 
 This project is in active development. The publishing workflow is usable, but the application and release process may change while the first public release is prepared.
@@ -32,7 +36,9 @@ This project is in active development. The publishing workflow is usable, but th
 
 - Node.js 20 or newer
 - npm 10 or newer
+- Rust stable toolchain
 - Git
+- Platform desktop libraries required by Tauri (on Linux: WebKitGTK 4.1, GTK 3, Ayatana AppIndicator, and librsvg)
 
 ### Install and run
 
@@ -46,6 +52,7 @@ npm run dev
 ```bash
 npm run typecheck
 npm run build
+cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
 ### Build installers (Desktop App)
@@ -54,7 +61,7 @@ npm run build
 npm run dist
 ```
 
-Electron Builder creates platform-specific artifacts. Builds should be produced on the target operating system, especially for macOS signing and notarization.
+Tauri creates platform-specific artifacts under `src-tauri/target/release/bundle`. Builds should be produced on the target operating system, especially for macOS signing and notarization.
 
 ### Build VS Code Extension (.vsix)
 

@@ -1,7 +1,0 @@
-{
-  "extends": "../tsconfig.electron.json",
-  "compilerOptions": {
-    "rootDir": "."
-  },
-  "include": ["**/*.ts"]
-}

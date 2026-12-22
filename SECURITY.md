@@ -27,7 +27,7 @@ When sensitive files are detected, publishing is proactively blocked, and a 1-cl
 Account credentials (tokens and metadata) are currently stored in the user's local operating system application data directory (`~/.config/devkin-ops` on Linux, `%APPDATA%\devkin-ops` on Windows, `~/Library/Application Support/devkin-ops` on macOS).
 - Do not run DevKin Ops on untrusted or shared multi-user operating system accounts.
 - Never commit exported account files or JSON dumps to public repositories.
-- OS keychain-backed credential encryption (`safeStorage`) is in active development for the v1.0.0 milestone.
+- OS keychain-backed credential encryption is in active development for the v1.0.0 milestone.
 
 ## Reporting a vulnerability
 
