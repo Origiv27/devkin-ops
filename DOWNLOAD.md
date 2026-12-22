@@ -10,12 +10,14 @@ Git must be installed on the machine. The desktop app uses the system `git` comm
 2. Choose the latest release.
 3. Download the file that matches your operating system:
 
-| System | File to download |
-| --- | --- |
-| Linux (any distro) | `DevKin.Ops_<version>_amd64.AppImage` |
-| Debian / Ubuntu | `DevKin.Ops_<version>_amd64.deb` |
-| macOS Apple Silicon | `DevKin.Ops_<version>_aarch64.dmg` |
-| Windows | `DevKin.Ops_<version>_x64-setup.exe` |
+| System | File to download | Size in `v0.3.0` |
+| --- | --- | --- |
+| Linux (any distro) | `DevKin.Ops_<version>_amd64.AppImage` | 86.2 MB |
+| Debian / Ubuntu | `DevKin.Ops_<version>_amd64.deb` | 7.1 MB |
+| macOS Apple Silicon | `DevKin.Ops_<version>_aarch64.dmg` | 7.0 MB |
+| Windows | `DevKin.Ops_<version>_x64-setup.exe` | 4.0 MB |
+
+Sizes above are for the current `v0.3.0` release. Later releases may be slightly larger or smaller.
 
 If a release has no installer files yet, build them locally with the steps in [Build from source](#build-from-source).
 
