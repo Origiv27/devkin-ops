@@ -12,10 +12,10 @@ Git must be installed on the machine. The desktop app uses the system `git` comm
 
 | System | File to download |
 | --- | --- |
-| Linux (any distro) | `DevKin Ops_<version>_amd64.AppImage` |
-| Debian / Ubuntu | `DevKin Ops_<version>_amd64.deb` |
-| macOS | `DevKin Ops_<version>_aarch64.dmg` or `DevKin Ops_<version>_x64.dmg` |
-| Windows | `DevKin Ops_<version>_x64-setup.exe` |
+| Linux (any distro) | `DevKin.Ops_<version>_amd64.AppImage` |
+| Debian / Ubuntu | `DevKin.Ops_<version>_amd64.deb` |
+| macOS Apple Silicon | `DevKin.Ops_<version>_aarch64.dmg` |
+| Windows | `DevKin.Ops_<version>_x64-setup.exe` |
 
 If a release has no installer files yet, build them locally with the steps in [Build from source](#build-from-source).
 
@@ -24,8 +24,8 @@ If a release has no installer files yet, build them locally with the steps in [B
 ### Linux AppImage
 
 ```bash
-chmod +x "DevKin Ops_0.3.0_amd64.AppImage"
-./DevKin\ Ops_0.3.0_amd64.AppImage
+chmod +x DevKin.Ops_0.3.0_amd64.AppImage
+./DevKin.Ops_0.3.0_amd64.AppImage
 ```
 
 Replace `0.3.0` with the version you downloaded.
@@ -35,7 +35,7 @@ Linux also needs Git, plus the system WebKitGTK runtime used by the app window.
 ### Debian / Ubuntu `.deb`
 
 ```bash
-sudo apt install ./DevKin\ Ops_0.3.0_amd64.deb
+sudo apt install ./DevKin.Ops_0.3.0_amd64.deb
 ```
 
 Then launch **DevKin Ops** from the application menu.
@@ -48,11 +48,11 @@ Then launch **DevKin Ops** from the application menu.
 
 If macOS blocks the app because it is not notarized yet, right-click the app, choose **Open**, then confirm.
 
-Use the Apple Silicon `.dmg` on M-series Macs and the Intel `.dmg` on Intel Macs.
+The current GitHub Release publishes the Apple Silicon `.dmg`. Intel Macs need a separate Intel build.
 
 ### Windows
 
-1. Run `DevKin Ops_<version>_x64-setup.exe`.
+1. Run `DevKin.Ops_<version>_x64-setup.exe`.
 2. Follow the installer prompts.
 3. Launch **DevKin Ops** from the Start menu.
 
