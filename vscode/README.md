@@ -4,7 +4,7 @@
 
 **DevKin Ops** brings powerful multi-account GitHub management, local repository inspection, and 1-click publishing workflows directly into your VS Code editor.
 
-Built and maintained by [Circle of Devkin](https://github.com/Circle-of-Devkin).
+Built and maintained by [Origiv27](https://github.com/Origiv27).
 
 ---
 

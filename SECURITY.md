@@ -31,7 +31,7 @@ Account credentials (tokens and metadata) are currently stored in the user's loc
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for a suspected vulnerability. Until a dedicated security contact is configured for the organization, contact the Circle of Devkin maintainers privately through the organization's GitHub security channel.
+Please do not open a public issue for a suspected vulnerability. Until a dedicated security contact is configured for the organization, contact the Origiv27 maintainers privately through the organization's GitHub security channel.
 
 Include a clear description, affected version or commit, reproduction steps, and potential impact. Do not include real access tokens or private keys; redact secrets before sending any report.
 

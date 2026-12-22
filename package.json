@@ -23,16 +23,16 @@
     "electron",
     "react"
   ],
-  "author": "Circle of Devkin",
+  "author": "Origiv27",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Circle-of-Devkin/devkin-ops.git"
+    "url": "https://github.com/Origiv27/devkin-ops.git"
   },
   "bugs": {
-    "url": "https://github.com/Circle-of-Devkin/devkin-ops/issues"
+    "url": "https://github.com/Origiv27/devkin-ops/issues"
   },
-  "homepage": "https://github.com/Circle-of-Devkin/devkin-ops#readme",
+  "homepage": "https://github.com/Origiv27/devkin-ops#readme",
   "dependencies": {
     "@octokit/rest": "^20.0.2",
     "lucide-react": "^0.344.0",
@@ -55,7 +55,7 @@
     "wait-on": "^7.2.0"
   },
   "build": {
-    "appId": "org.circleofdevkin.devkinops",
+    "appId": "org.origiv27.devkinops",
     "productName": "DevKin Ops",
     "asar": true,
     "directories": {

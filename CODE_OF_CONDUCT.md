@@ -2,7 +2,7 @@
 
 ## Our standard
 
-Circle of Devkin is committed to a welcoming, respectful, and harassment-free community for everyone, regardless of background or identity.
+Origiv27 is committed to a welcoming, respectful, and harassment-free community for everyone, regardless of background or identity.
 
 Expected behavior includes thoughtful communication, constructive feedback, and respect for different experience levels and viewpoints.
 

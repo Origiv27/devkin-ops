@@ -1,6 +1,6 @@
 # Contributing to DevKin Ops
 
-Thank you for contributing to Circle of Devkin and DevKin Ops.
+Thank you for contributing to Origiv27 and DevKin Ops.
 
 ## Before you start
 

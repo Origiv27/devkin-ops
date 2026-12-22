@@ -3,7 +3,7 @@
   "displayName": "DevKin Ops - Multi-Account GitHub Manager",
   "description": "Multi-account GitHub manager, local repository inspector, and 1-click publishing workflows directly inside VS Code.",
   "version": "0.2.1",
-  "publisher": "circle-of-devkin",
+  "publisher": "origiv27",
   "icon": "resources/icon.png",
   "engines": {
     "vscode": "^1.85.0"
@@ -23,12 +23,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Circle-of-Devkin/devkin-ops.git"
+    "url": "https://github.com/Origiv27/devkin-ops.git"
   },
   "bugs": {
-    "url": "https://github.com/Circle-of-Devkin/devkin-ops/issues"
+    "url": "https://github.com/Origiv27/devkin-ops/issues"
   },
-  "homepage": "https://github.com/Circle-of-Devkin/devkin-ops#readme",
+  "homepage": "https://github.com/Origiv27/devkin-ops#readme",
   "activationEvents": [
     "onStartupFinished"
   ],

@@ -2,7 +2,7 @@
 
 DevKin Ops is an open-source desktop application and VS Code extension for managing GitHub accounts, local repositories, and publishing workflows from one focused workspace.
 
-Built and maintained by [Circle of Devkin](https://github.com/Circle-of-Devkin).
+Built and maintained by [Origiv27](https://github.com/Origiv27).
 
 ## Status
 
