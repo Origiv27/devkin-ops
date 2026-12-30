@@ -154,6 +154,11 @@ body {
   width: 100vw;
   background-color: var(--bg-primary);
   overflow: hidden;
+  position: relative;
+}
+
+html[data-desktop-chrome="true"] .right-sidebar {
+  padding-top: 44px;
 }
 
 .app-body {

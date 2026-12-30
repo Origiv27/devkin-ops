@@ -1,0 +1,35 @@
+.window-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.window-control-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ios-border);
+  border-radius: 8px;
+  background: var(--ios-card);
+  color: var(--ios-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.window-control-btn:hover {
+  background: var(--ios-card-hover);
+  color: var(--ios-text-primary);
+  border-color: var(--ios-border-active);
+}
+
+.window-control-close:hover {
+  background: var(--ios-red);
+  border-color: var(--ios-red);
+  color: #ffffff;
+}

@@ -19,8 +19,8 @@
         "minWidth": 900,
         "minHeight": 650,
         "backgroundColor": "#000000",
-        "titleBarStyle": "Overlay",
-        "hiddenTitle": true
+        "decorations": false,
+        "shadow": true
       }
     ],
     "security": {

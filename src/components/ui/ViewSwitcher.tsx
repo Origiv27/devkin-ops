@@ -16,7 +16,7 @@ export default function ViewSwitcher({
   activeUsername
 }: ViewSwitcherProps) {
   return (
-    <div className="view-switcher-bar">
+    <div className="view-switcher-bar" data-tauri-drag-region="deep">
       <div className="view-segmented-control" role="tablist" aria-label="Main View Switcher">
         <button
           type="button"

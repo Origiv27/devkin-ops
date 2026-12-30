@@ -44,7 +44,7 @@ export default function RightSidebar({
   const currentModeConfig = WORKFLOW_MODES[workflowMode];
 
   return (
-    <div className="right-sidebar">
+    <div className="right-sidebar" data-tauri-drag-region>
       {currentView === 'main' && (
         <div className="right-sidebar-body" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, height: '100%' }}>
           <div className="settings-menu-list">

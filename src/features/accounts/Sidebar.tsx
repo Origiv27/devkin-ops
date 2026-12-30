@@ -20,7 +20,7 @@ export default function Sidebar({
 }) {
   return (
     <div className="sidebar">
-      <div className="sidebar-header">
+      <div className="sidebar-header" data-tauri-drag-region="deep">
         <div className="brand-badge">
           <div className="brand-icon">
             <BrandMark size="large" />

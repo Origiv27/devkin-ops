@@ -7,6 +7,7 @@ import QuickHelp from '../components/ui/QuickHelp';
 import RightSidebar from '../components/ui/RightSidebar';
 import ModeSelector from '../components/ui/ModeSelector';
 import ViewSwitcher, { type ActiveAppView } from '../components/ui/ViewSwitcher';
+import WindowControls from '../components/ui/WindowControls';
 import RepoExplorer from '../features/repositories/explorer/RepoExplorer';
 import { apiBridge } from '../services/apiBridge';
 import { type WorkflowMode } from '../types/workflow';
@@ -136,6 +137,7 @@ export default function App() {
 
   return (
     <div className="app-container">
+      <WindowControls />
       <div className="app-body">
         <Sidebar
           accounts={accounts}

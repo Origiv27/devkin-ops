@@ -14,6 +14,7 @@ pub fn run() {
         .setup(|app| {
             if let Some(window) = app.get_webview_window("main") {
                 let _ = window.set_title("");
+                let _ = window.set_decorations(false);
             }
             Ok(())
         })
